@@ -1,6 +1,15 @@
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
-export default function Navbar({ isAuthenticated, onLogout }) {
+export default function Navbar() {
+  const { isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
@@ -18,7 +27,7 @@ export default function Navbar({ isAuthenticated, onLogout }) {
               <NavLink to="/profile" className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}>
                 Profile
               </NavLink>
-              <button onClick={onLogout} className="btn btn-outline">
+              <button onClick={handleLogout} className="btn btn-outline">
                 Logout
               </button>
             </>
