@@ -46,17 +46,20 @@ router.get("/", async (req, res) => {
 });
 
 // GET /api/vlogs/leaderboard  (Top 3 by likes descending)
+// GET /api/vlogs/leaderboard?limit=3
 router.get("/leaderboard", async (req, res) => {
-    try {
-        const topVlogs = await Vlog.find()
-            .populate("creator", "name")
-            .sort({ likesCount: -1, createdAt: -1 })
-            .limit(3);
+  try {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 3, 1), 20);
 
-        res.status(200).json(topVlogs);
-    } catch (err) {
-        res.status(500).json({ message: "Server error", error: err.message });
-    }
+    const topVlogs = await Vlog.find()
+      .populate("creator", "name")
+      .sort({ likesCount: -1, createdAt: -1 })
+      .limit(limit);
+
+    res.status(200).json(topVlogs);
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
 });
 
 // GET /api/vlogs/:id  (Single post details)

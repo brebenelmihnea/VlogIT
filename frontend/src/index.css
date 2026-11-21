@@ -402,3 +402,107 @@ body {
 .modal-close:hover {
   color: #ffffff;
 }
+
+/* Leaderboard Podium */
+.leaderboard-section {
+  margin-bottom: 2.5rem;
+}
+
+.leaderboard-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.leaderboard-podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 1.5rem;
+}
+
+.podium-card {
+  position: relative;
+  background-color: #161922;
+  border: 2px solid #262b38;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.podium-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Desktop podium ordering: #2 left, #1 center & elevated, #3 right */
+.podium-first {
+  order: 2;
+  border-color: #eab308;
+  box-shadow: 0 0 24px rgba(234, 179, 8, 0.18);
+  transform: translateY(-12px);
+}
+
+.podium-first:hover {
+  transform: translateY(-16px);
+}
+
+.podium-second {
+  order: 1;
+  border-color: #94a3b8;
+}
+
+.podium-third {
+  order: 3;
+  border-color: #b45309;
+}
+
+.podium-rank {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background-color: rgba(15, 17, 23, 0.88);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid #374151;
+}
+
+.podium-first .podium-rank {
+  border-color: #eab308;
+  color: #fde047;
+}
+
+.podium-thumbnail {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.podium-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+/* Responsive mobile stack in 1 -> 2 -> 3 order */
+@media (max-width: 820px) {
+  .leaderboard-podium {
+    grid-template-columns: 1fr;
+  }
+
+  .podium-first,
+  .podium-second,
+  .podium-third {
+    order: unset;
+    transform: none;
+  }
+
+  .podium-first:hover {
+    transform: translateY(-4px);
+  }
+}

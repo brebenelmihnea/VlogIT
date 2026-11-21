@@ -1,14 +1,14 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
-import Navbar from "./components/navbar";
+import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
+import Vlogs from "./pages/Vlogs";
+import VlogDetail from "./pages/VlogDetail";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
-
-const Vlogs = () => <div className="container"><h1>IT Vlogs & Leaderboard</h1></div>;
 
 export default function App() {
   return (
@@ -21,6 +21,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/vlogs" element={<Vlogs />} />
+              <Route path="/vlogs/:id" element={<VlogDetail />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route
