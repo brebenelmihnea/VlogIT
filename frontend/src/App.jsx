@@ -6,9 +6,9 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Profile from "./pages/Profile";
 
 const Vlogs = () => <div className="container"><h1>IT Vlogs & Leaderboard</h1></div>;
-const Profile = () => <div className="container"><h1>Profile</h1></div>;
 
 export default function App() {
   return (
