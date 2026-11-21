@@ -5,8 +5,99 @@ const Tag = require("../models/Tag");
 const { requireAuth } = require("../middleware/auth");
 
 const router = express.Router();
+const upload = require("../middleware/upload");
 
-// Helper: ensure any tags added to a vlog exist in the Tags collection
+
+const parseTags = (rawTags) => {
+  if (!rawTags) return [];
+  if (Array.isArray(rawTags)) {
+    return [...new Set(rawTags.map((t) => String(t).trim()).filter(Boolean))];
+  }
+  if (typeof rawTags === "string") {
+    try {
+      const parsed = JSON.parse(rawTags);
+      if (Array.isArray(parsed)) {
+        return [...new Set(parsed.map((t) => String(t).trim()).filter(Boolean))];
+      }
+    } catch {
+    }
+    return [...new Set(rawTags.split(",").map((t) => t.trim()).filter(Boolean))];
+  }
+  return [];
+};
+
+router.post("/", requireAuth, upload.single("image"), async (req, res) => {
+  try {
+    const { title, description, videoUrl = "", tags } = req.body;
+
+    if (!title || !description) {
+      return res.status(400).json({ message: "Title and description are required" });
+    }
+
+    const imageUrl = req.file
+      ? `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`
+      : req.body.imageUrl || "";
+
+    const cleanTags = parseTags(tags);
+
+    const vlog = await Vlog.create({
+      title,
+      description,
+      imageUrl,
+      videoUrl,
+      tags: cleanTags,
+      creator: req.user.id,
+    });
+
+    await syncTags(cleanTags);
+
+    const populated = await vlog.populate("creator", "name email");
+    res.status(201).json(populated);
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+});
+
+// PUT /api/vlogs/:id  (Owner only, supports replacing the image)
+router.put("/:id", requireAuth, upload.single("image"), async (req, res) => {
+  try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({ message: "Invalid vlog ID" });
+    }
+
+    const vlog = await Vlog.findById(req.params.id);
+    if (!vlog) {
+      return res.status(404).json({ message: "Vlog not found" });
+    }
+
+    if (vlog.creator.toString() !== req.user.id) {
+      return res.status(403).json({ message: "You can only edit your own vlogs" });
+    }
+
+    const { title, description, videoUrl, tags } = req.body;
+    if (title !== undefined) vlog.title = title;
+    if (description !== undefined) vlog.description = description;
+    if (videoUrl !== undefined) vlog.videoUrl = videoUrl;
+
+    if (req.file) {
+      vlog.imageUrl = `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`;
+    } else if (req.body.imageUrl !== undefined) {
+      vlog.imageUrl = req.body.imageUrl;
+    }
+
+    if (tags !== undefined) {
+      const cleanTags = parseTags(tags);
+      vlog.tags = cleanTags;
+      await syncTags(cleanTags);
+    }
+
+    await vlog.save();
+    res.status(200).json(vlog);
+  } catch (err) {
+    res.status(500).json({ message: "Server error", error: err.message });
+  }
+});
+
 const syncTags = async (tags) => {
     if (!Array.isArray(tags) || tags.length === 0) return;
     const ops = tags.map((name) => ({
