@@ -274,7 +274,6 @@ body {
   color: #9ca3af;
 }
 
-/* Vlogs Grid (Desktop) & Gallery (Mobile) */
 .vlogs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -362,7 +361,6 @@ body {
   color: #ffffff;
 }
 
-/* Modal */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -435,7 +433,6 @@ body {
   transform: translateY(-4px);
 }
 
-/* Desktop podium ordering: #2 left, #1 center & elevated, #3 right */
 .podium-first {
   order: 2;
   border-color: #eab308;
@@ -489,7 +486,6 @@ body {
   flex: 1;
 }
 
-/* Responsive mobile stack in 1 -> 2 -> 3 order */
 @media (max-width: 820px) {
   .leaderboard-podium {
     grid-template-columns: 1fr;
@@ -505,4 +501,214 @@ body {
   .podium-first:hover {
     transform: translateY(-4px);
   }
+}
+
+.podium-rank {
+  z-index: 1;
+}
+
+.podium-card:not(:has(.podium-thumbnail)) .podium-body {
+  padding-top: 3.25rem;
+}
+
+.vlog-title-link {
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.vlog-title-link:hover {
+  color: #818cf8;
+}
+
+.vlog-creator {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.vlog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid #262b38;
+}
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #374151;
+  background-color: transparent;
+  color: #f3f4f6;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.like-btn:hover {
+  border-color: #ef4444;
+}
+
+.like-btn.liked {
+  background-color: rgba(239, 68, 68, 0.18);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.vlog-views {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.vlogs-section {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  margin-bottom: 1.25rem;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid #262b38;
+  margin: 2.5rem 0;
+}
+
+.feed-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-wrapper {
+  position: relative;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.active-tag-chip {
+  background-color: #312e81;
+  color: #e0e7ff;
+  border: none;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.clear-filters-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.filter-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  width: 300px;
+  max-width: 90vw;
+  background-color: #161922;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  padding: 1rem;
+  z-index: 50;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+.filter-search {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background-color: #0f1117;
+  color: #f3f4f6;
+  margin-bottom: 0.75rem;
+}
+
+.filter-tag-list {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.filter-tag-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.filter-tag-option:hover,
+.filter-tag-option.selected {
+  background-color: #262b38;
+}
+
+.filter-menu-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+  border-top: 1px solid #262b38;
+}
+
+/* Single Vlog Detail */
+.back-link {
+  display: inline-block;
+  color: #818cf8;
+  text-decoration: none;
+  margin-bottom: 1.25rem;
+}
+
+.vlog-detail-card {
+  background-color: #161922;
+  border: 1px solid #262b38;
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 800px;
+}
+
+.vlog-detail-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.vlog-detail-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.vlog-detail-description {
+  color: #d1d5db;
+  white-space: pre-wrap;
 }
