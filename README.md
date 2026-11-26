@@ -66,8 +66,8 @@ VlogIT/
 
 ## Imagini proiect
 
-![Pagina principala](backend/uploads/image.png)
+![Pagina principala](Prezentare/image.png)
 
-![Vlogs](backend/uploads/image-1.png)
+![Vlogs](Prezentare/image-1.png)
 
-![Profil](backend/uploads/image-2.png)
+![Profil](Prezentare/image-2.png)
