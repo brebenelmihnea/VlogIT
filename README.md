@@ -63,3 +63,11 @@ VlogIT/
             ├── RegisterPage.jsx
             └── ForgotPasswordPage.jsx
 ```
+
+## Imagini proiect
+
+![Pagina principala](backend/uploads/image.png)
+
+![Vlogs](backend/uploads/image-1.png)
+
+![Profil](backend/uploads/image-2.png)
