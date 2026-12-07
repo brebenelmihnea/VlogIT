@@ -2,31 +2,29 @@ export function ITLogoMark({ color = '#FFFFFF', outlineColor = '#FFFFFF', size =
   return (
     <svg
       width={size}
-      height={size * 1.05}
-      viewBox="0 0 100 105"
+      height={size}
+      viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <rect
-        x="6"
-        y="6"
-        width="74"
-        height="74"
-        rx="8"
+      <circle
+        cx="47"
+        cy="40"
+        r="32"
         stroke={outlineColor}
-        strokeWidth="3.5"
-        strokeOpacity="0.4"
+        strokeWidth="0.9"
+        strokeOpacity="0.45"
       />
       <path
-        d="M14 48V18C14 14.6863 16.6863 12 20 12H50"
+        d="M16.09 48.28A32 32 0 0 1 40.9 8.59"
         stroke={color}
-        strokeWidth="7"
+        strokeWidth="2.4"
         strokeLinecap="round"
       />
-      <rect x="28" y="25" width="64" height="14" rx="4" fill={color} />
-      <rect x="28" y="47" width="16" height="48" rx="4" fill={color} />
-      <rect x="54" y="41" width="16" height="54" rx="4" fill={color} />
+      <rect x="31" y="22" width="62" height="12" fill={color} />
+      <rect x="55" y="34" width="14" height="62" fill={color} />
+      <rect x="31" y="44" width="15" height="52" fill={color} />
     </svg>
   );
 }
